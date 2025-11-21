@@ -28,7 +28,8 @@ class CreateChallengeTool < RubyLLM::Tool
     if challenge.save
       { success: true, challenge_id: challenge.id }
     else
-      { success: false }
+      # We return the errors to the LLM so it can try again if needed or inform the user
+      { success: false, errors: challenge.errors.full_messages }
     end
   end
 end
